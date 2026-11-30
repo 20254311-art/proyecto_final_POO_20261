@@ -1,36 +1,12 @@
-<<<<<<< Updated upstream
 <?xml version="1.0" encoding="UTF-8"?>
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/PaquetePromocional.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/Prenda.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/ServicioAcabado.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/GestionInsumos.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/GestionTelas.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/GestionPaquetes.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmTelas.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/Tela.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/Insumo.java</file>
-            <file>file:/C:/Users/Aldo/OneDrive/Documentos/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/GestionServicios.java</file>
-        </group>
-    </open-files>
-</project-private>
-=======
-<?xml version="1.0" encoding="UTF-8"?>
-<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
-    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
-    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/Prenda.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/Polo.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/Jean.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/Casaca.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/GestionPrendas.java</file>
+            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmEmpleados.java</file>
             <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmPrendas.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/GestionEmpleados.java</file>
+            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmTelas.java</file>
+            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/PaquetePromocional.java</file>
         </group>
     </open-files>
 </project-private>
->>>>>>> Stashed changes
