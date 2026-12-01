@@ -1,6 +1,12 @@
 package clases.gestion.gui;
 
 import clases.Empleado;
+import java.awt.BorderLayout;
+import java.awt.Graphics;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import javax.swing.JPanel;
+import javax.swing.JComponent;
 
 /**
  * RF09 y RF10: Menu principal, las opciones dependen del rol
@@ -16,6 +22,46 @@ public class FrmPrincipal extends javax.swing.JFrame {
         lblBienvenida.setText("Bienvenido(a): " + empleado.getNombres() + " "
                 + empleado.getApellidos() + "  |  Rol: " + empleado.getRol());
         cargarPermisos();
+        
+        ImageIcon icono = new ImageIcon(getClass().getResource("/imagenes/campus.png"));
+        Image imagen = icono.getImage().getScaledInstance(900, 600, Image.SCALE_SMOOTH);
+        
+        
+        Image imagenFondo = new ImageIcon(getClass().getResource("/imagenes/campus.png")).getImage();
+        JPanel fondo = new JPanel(new java.awt.BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.drawImage(imagenFondo, 0, 0,  getWidth(), getHeight(), this);
+            }
+        };
+        
+        JComponent contenido = (JComponent) getContentPane();
+        
+        contenido.setOpaque(false);
+        lblCampus.setVisible(false);
+        
+        setContentPane(fondo);
+        fondo.add(contenido, java.awt.BorderLayout.CENTER);
+        setExtendedState(MAXIMIZED_BOTH);
+    }
+    
+    private void ajustarImagen() {
+
+        ImageIcon icono = new ImageIcon(
+            getClass().getResource("/imagenes/campus.png")
+        );
+
+        int ancho = getContentPane().getWidth();
+        int alto = getContentPane().getHeight();
+
+        if (ancho > 0 && alto > 0) {
+            Image imagen = icono.getImage().getScaledInstance(
+                ancho, alto, Image.SCALE_SMOOTH
+            );
+
+            lblCampus.setIcon(new ImageIcon(imagen));
+        }
     }
 
     // Cada rol solo ve sus menus
@@ -54,6 +100,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         pnlPrincipal = new javax.swing.JPanel();
         lblBienvenida = new javax.swing.JLabel();
+        lblCampus = new javax.swing.JLabel();
         menuBar = new javax.swing.JMenuBar();
         mnMantenimiento = new javax.swing.JMenu();
         mnitmEmpleados = new javax.swing.JMenuItem();
@@ -81,11 +128,15 @@ public class FrmPrincipal extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle(".: Sistema de Confecciones Gamarra :.");
 
+        pnlPrincipal.setOpaque(false);
         pnlPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblBienvenida.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblBienvenida.setText("Bienvenido(a)");
-        pnlPrincipal.add(lblBienvenida, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 700, 30));
+        pnlPrincipal.add(lblBienvenida, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 700, 30));
+
+        lblCampus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pnlPrincipal.add(lblCampus, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 830, 50));
 
         mnMantenimiento.setText("Mantenimiento");
 
@@ -183,15 +234,15 @@ public class FrmPrincipal extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 854, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -306,6 +357,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblBienvenida;
+    private javax.swing.JLabel lblCampus;
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenu mnConsultas;
     private javax.swing.JMenu mnMantenimiento;

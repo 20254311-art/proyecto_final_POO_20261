@@ -26,6 +26,7 @@ public class FrmPrendas extends javax.swing.JFrame {
     public FrmPrendas() {
         initComponents();
         configurarCamposPorTipo();
+        UtilImagen.colocarLogo(lblLogo);
     }
     
     private void configurarCamposPorTipo() {
@@ -154,6 +155,7 @@ public class FrmPrendas extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPrendas = new javax.swing.JTable();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Gestion de Modelos de Prendas");
@@ -536,14 +538,17 @@ public class FrmPrendas extends javax.swing.JFrame {
 
         pnlPrincipal.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 600, -1, -1));
 
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pnlPrincipal.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 20, 100, 100));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(57, Short.MAX_VALUE))
+                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 817, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(22, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -953,6 +958,7 @@ public class FrmPrendas extends javax.swing.JFrame {
     private javax.swing.JLabel lblCostoLavado;
     private javax.swing.JLabel lblCostoMetro;
     private javax.swing.JLabel lblEstado;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JLabel lblPrecio;
     private javax.swing.JLabel lblTela;

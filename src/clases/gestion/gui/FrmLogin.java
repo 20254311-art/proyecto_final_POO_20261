@@ -11,6 +11,7 @@ public class FrmLogin extends javax.swing.JFrame {
     public FrmLogin() {
         initComponents();
         setLocationRelativeTo(null);
+        UtilImagen.colocarLogo(lblLogo);
     }
 
     /**
@@ -29,6 +30,8 @@ public class FrmLogin extends javax.swing.JFrame {
         txtClave = new javax.swing.JPasswordField();
         btnIngresar = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
+        lblLogo1 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle(".: Ingreso al Sistema - Confecciones Gamarra :.");
@@ -36,20 +39,26 @@ public class FrmLogin extends javax.swing.JFrame {
         pnlPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblUsuario.setText("Usuario");
-        pnlPrincipal.add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 80, 25));
+        pnlPrincipal.add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 40, 80, 25));
 
         lblClave.setText("Contraseña");
-        pnlPrincipal.add(lblClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 80, 25));
-        pnlPrincipal.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 30, 150, 25));
-        pnlPrincipal.add(txtClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 70, 150, 25));
+        pnlPrincipal.add(lblClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 80, 80, 25));
+        pnlPrincipal.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 40, 150, 25));
+        pnlPrincipal.add(txtClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 80, 150, 25));
 
         btnIngresar.setText("Ingresar");
         btnIngresar.addActionListener(this::btnIngresarActionPerformed);
-        pnlPrincipal.add(btnIngresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, 100, 30));
+        pnlPrincipal.add(btnIngresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 130, 100, 30));
 
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
-        pnlPrincipal.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 120, 100, 30));
+        pnlPrincipal.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 130, 100, 30));
+
+        lblLogo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pnlPrincipal.add(lblLogo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pnlPrincipal.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 170));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -57,15 +66,15 @@ public class FrmLogin extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(23, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(21, Short.MAX_VALUE))
         );
 
         pack();
@@ -119,6 +128,8 @@ public class FrmLogin extends javax.swing.JFrame {
     private javax.swing.JButton btnIngresar;
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel lblClave;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblLogo1;
     private javax.swing.JLabel lblUsuario;
     private javax.swing.JPanel pnlPrincipal;
     private javax.swing.JPasswordField txtClave;
