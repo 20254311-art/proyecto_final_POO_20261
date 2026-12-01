@@ -114,4 +114,14 @@ public class GestionClientes {
     }
     
     
+    
+      public Cliente[] getClientes() {
+      return clientes;
+}
+
+      public int getCantidad() {
+      return cantidad;
+}
+    
+    
 }
