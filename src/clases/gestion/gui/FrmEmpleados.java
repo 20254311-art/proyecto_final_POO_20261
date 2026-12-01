@@ -80,16 +80,8 @@ public class FrmEmpleados extends javax.swing.JFrame {
         lblRol.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblRol.setText("Rol: ");
 
-        txtDNI.setText("vacio");
-
-        txtNombres.setText("vacio");
-
-        txtApellidos.setText("vacio");
         txtApellidos.addActionListener(this::txtApellidosActionPerformed);
 
-        txtUsuario.setText("vacio");
-
-        txtClave.setText("jPassword");
         txtClave.addActionListener(this::txtClaveActionPerformed);
 
         cmbRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Ejecutivo de Ventas", "Jefe de Produccion" }));

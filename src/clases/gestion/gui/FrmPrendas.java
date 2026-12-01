@@ -164,7 +164,6 @@ public class FrmPrendas extends javax.swing.JFrame {
         lblTitulo.setText("GESTION DE MODELOS DE PRENDAS");
         pnlPrincipal.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(203, 10, 356, -1));
 
-        txtCodigo.setText("vacio");
         txtCodigo.addActionListener(this::txtCodigoActionPerformed);
 
         lblCodigo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -173,7 +172,6 @@ public class FrmPrendas extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel1.setText("DATOS GENERALES");
 
-        txtNombre.setText("vacio");
         txtNombre.addActionListener(this::txtNombreActionPerformed);
 
         lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -188,7 +186,6 @@ public class FrmPrendas extends javax.swing.JFrame {
         lblTela.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblTela.setText("Tela principal: ");
 
-        txtTela.setText("vacio");
         txtTela.addActionListener(this::txtTelaActionPerformed);
 
         cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Activo", "Descontinuo" }));
@@ -364,21 +361,9 @@ public class FrmPrendas extends javax.swing.JFrame {
         lblCostoAvios.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblCostoAvios.setText("Costo de avios");
 
-        txtTiempo.setText("vacio");
-
-        txtPrecio.setText("vacio");
-
-        txtCostoMetro.setText("vacio");
-
-        txtCostoCostura.setText("vacio");
         txtCostoCostura.addActionListener(this::txtCostoCosturaActionPerformed);
 
-        txtCostoLavado.setText("vacio");
-
-        txtCostoForro.setText("vacio");
         txtCostoForro.addActionListener(this::txtCostoForroActionPerformed);
-
-        txtCostoAvios.setText("vacio");
 
         javax.swing.GroupLayout pnlCostosLayout = new javax.swing.GroupLayout(pnlCostos);
         pnlCostos.setLayout(pnlCostosLayout);
