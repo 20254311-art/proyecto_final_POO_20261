@@ -91,6 +91,14 @@ public class GestionClientes {
         return false;
     }
     
+        public Cliente[] getClientes() {
+        return clientes;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+    
     public void listarClientes() {
 
         for (int i = 0; i < cantidad; i++) {

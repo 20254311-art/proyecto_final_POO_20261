@@ -15,7 +15,7 @@ public class FrmEmpleados extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmEmpleados.class.getName());
     
-    private GestionEmpleados gestion = new GestionEmpleados(100);
+    public static GestionEmpleados gestion = new GestionEmpleados(100);
     
     private String dniOriginal = null;
     /**

@@ -3,10 +3,26 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmEmpleados.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmPrendas.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/gestion/gui/FrmTelas.java</file>
-            <file>file:/C:/Users/USER/Documents/NetBeansProjects/proyecto_final_POO_20261/src/clases/PaquetePromocional.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/Boleta.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmTela.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmEmpleados.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmPrincipal.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/Factura.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmClientes.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/GestionComprobantes.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/GestionEmpleados.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmTablero.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmConsultaStock.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/Facturable.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmEstadoPedido.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmPaquetes.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmFacturacion.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/Pedido.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmReportes.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/Comprobante.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmLogin.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmInsumos.java</file>
+            <file>file:/C:/Users/User/Documents/proyecto_final_POO_20261/src/clases/gestion/gui/FrmPedidos.java</file>
         </group>
     </open-files>
 </project-private>
