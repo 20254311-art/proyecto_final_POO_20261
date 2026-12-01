@@ -78,7 +78,7 @@ public class GestionServicios {
             
             if(servicios[i].getCodigo().equalsIgnoreCase(codigo)){
                 
-                for (int j = i; j < cantidad; j++) {
+                for (int j = i; j < cantidad - 1; j++) {
                     servicios[j]=servicios[j+1];
                     
                 }

@@ -51,6 +51,52 @@ public class PaquetePromocional {
         
         return true;
     }
+    
+        public boolean contienePrenda(String codigo){
+        for (int i = 0; i < cantidadPrendas; i++) {
+            if(prendas[i].getCodigo().equalsIgnoreCase(codigo)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean contieneServicio(String codigo){
+        for (int i = 0; i < cantidadServicios; i++) {
+            if(servicios[i].getCodigo().equalsIgnoreCase(codigo)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean quitarPrenda(String codigo){
+        for (int i = 0; i < cantidadPrendas; i++) {
+            if(prendas[i].getCodigo().equalsIgnoreCase(codigo)){
+                for (int j = i; j < cantidadPrendas - 1; j++) {
+                    prendas[j]=prendas[j+1];
+                }
+                cantidadPrendas--;
+                prendas[cantidadPrendas]=null;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean quitarServicio(String codigo){
+        for (int i = 0; i < cantidadServicios; i++) {
+            if(servicios[i].getCodigo().equalsIgnoreCase(codigo)){
+                for (int j = i; j < cantidadServicios - 1; j++) {
+                    servicios[j]=servicios[j+1];
+                }
+                cantidadServicios--;
+                servicios[cantidadServicios]=null;
+                return true;
+            }
+        }
+        return false;
+    }
 
     public String getCodigo() {
         return codigo;

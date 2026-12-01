@@ -15,7 +15,7 @@ public class GestionPaquetes {
     protected PaquetePromocional[] paquetes;
     protected  int cantidad;
 
-    public GestionPaquetes(PaquetePromocional[] paquetes, int cantidad) {
+    public GestionPaquetes() {
         paquetes = new PaquetePromocional[100];
         cantidad = 0;
     }
@@ -90,7 +90,7 @@ public class GestionPaquetes {
             if (paquetes[i].getCodigo().equalsIgnoreCase(codigo)) {
                 
                 for (int j = i; j < cantidad-1; j++) {
-                    paquetes[i]=paquetes[j+1];
+                    paquetes[j]=paquetes[j+1];
                     
                 }
                 cantidad--;

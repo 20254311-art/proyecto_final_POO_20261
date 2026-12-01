@@ -102,6 +102,14 @@ public class GestionPrendas {
         return false;
     }
     
+    public Prenda[] getPrendas(){
+        return prendas;
+    }
+
+    public int getCantidad(){
+        return cantidad;
+    }
+    
     public void listarPrendas(){
         for (int i = 0; i < cantidad; i++){
             

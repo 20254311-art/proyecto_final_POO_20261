@@ -67,7 +67,7 @@ public class GestionInsumos {
          insumo.setCodigo(actualizado.getCodigo());
          insumo.setNombre(actualizado.getNombre());
          insumo.setTipo(actualizado.getTipo());
-         insumo.setStock(actualizado.getStock());
+         insumo.setStockMinimo(actualizado.getStockMinimo());
          insumo.setCostoUnitario(actualizado.getCostoUnitario());
              
          
@@ -95,7 +95,7 @@ public class GestionInsumos {
              return false;
          }
          
-         public Insumo[] geInsumos(){
+         public Insumo[] getInsumos(){
              return insumos;
          }
          

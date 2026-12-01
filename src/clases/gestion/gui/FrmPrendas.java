@@ -18,7 +18,7 @@ public class FrmPrendas extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPrendas.class.getName());
     
-    private GestionPrendas gestion = new GestionPrendas(100);
+    public static GestionPrendas gestion = new GestionPrendas(100);
     private String codigoOriginal = null;
     /**
      * Creates new form FrmPrendas
