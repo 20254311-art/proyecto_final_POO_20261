@@ -17,6 +17,7 @@ import java.time.DayOfWeek;
 import java.util.Locale;
 import clases.Tela;
 import clases.Insumo;
+import clases.Empleado;
 
 public class GestionPedidos {
 
@@ -408,6 +409,172 @@ public class GestionPedidos {
                 }
             }
         }
+    }
+    
+        // =====================================================
+    //            RF06: GESTION DEL ESTADO DEL PEDIDO
+    //  Todos devuelven "OK" si salio bien, o el mensaje de error
+    // =====================================================
+
+    // Confirmacion: el ejecutivo registra el adelanto del 50%
+    public String confirmarPedido(Pedido pedido) {
+        if (pedido == null) {
+            return "Debe seleccionar un pedido.";
+        }
+        if (!pedido.esModificable()) {
+            return "El pedido esta " + pedido.getEstado() + " y ya no se puede modificar.";
+        }
+        if (!pedido.getEstado().equals("Registrado")) {
+            return "Solo se puede confirmar un pedido en estado Registrado.";
+        }
+
+        double adelanto = pedido.calcularTotal() * 0.5;
+        adelanto = Math.round(adelanto * 100) / 100.0;
+
+        pedido.setAdelanto(adelanto);
+        pedido.setEstadoAdelanto("Pagado");
+        pedido.cambiarEstado("Confirmado");
+        pedido.agregarHistorial("Adelanto pagado: S/ " + adelanto);
+        return "OK";
+    }
+
+    // Corte: el jefe de produccion inicia el corte y se descuenta tela e insumos
+    public String iniciarCorte(Pedido pedido, GestionTelas gestionTelas,
+            GestionInsumos gestionInsumos, Empleado jefe) {
+        if (pedido == null) {
+            return "Debe seleccionar un pedido.";
+        }
+        if (!pedido.esModificable()) {
+            return "El pedido esta " + pedido.getEstado() + " y ya no se puede modificar.";
+        }
+        if (!pedido.getEstado().equals("Confirmado")) {
+            return "Solo se puede iniciar el corte de un pedido Confirmado.";
+        }
+
+        // Se vuelve a revisar el stock porque pudo cambiar desde el registro
+        String errorTelas = validarStockTelas(pedido.getDetalles(),
+                pedido.getCantidadDetalles(), gestionTelas);
+        if (errorTelas != null) {
+            return errorTelas;
+        }
+
+        String errorInsumos = validarStockInsumos(pedido.getCodigosInsumos(),
+                pedido.getCantidadesInsumos(), pedido.getCantidadInsumos(), gestionInsumos);
+        if (errorInsumos != null) {
+            return errorInsumos;
+        }
+
+        descontarStockTelas(pedido.getDetalles(), pedido.getCantidadDetalles(), gestionTelas);
+        descontarStockInsumos(pedido.getCodigosInsumos(), pedido.getCantidadesInsumos(),
+                pedido.getCantidadInsumos(), gestionInsumos);
+
+        pedido.setJefeProduccion(jefe);
+        pedido.cambiarEstado("En Corte");
+        pedido.agregarHistorial("Se descontaron telas e insumos del inventario");
+        return "OK";
+    }
+
+    // Confeccion y acabado: el jefe registra el avance
+    public String registrarAvance(Pedido pedido) {
+        if (pedido == null) {
+            return "Debe seleccionar un pedido.";
+        }
+        if (!pedido.esModificable()) {
+            return "El pedido esta " + pedido.getEstado() + " y ya no se puede modificar.";
+        }
+
+        String estado = pedido.getEstado();
+
+        if (estado.equals("En Corte")) {
+            pedido.cambiarEstado("En Confeccion");
+        } else if (estado.equals("En Confeccion")) {
+            if (pedido.tieneEstampadoOBordado()) {
+                pedido.cambiarEstado("En Acabado");
+            } else {
+                pedido.cambiarEstado("En Control de Calidad");
+            }
+        } else if (estado.equals("En Acabado")) {
+            pedido.cambiarEstado("En Control de Calidad");
+        } else {
+            return "No se puede registrar avance en estado " + estado + ".";
+        }
+        return "OK";
+    }
+
+    // Control de calidad: defectuosas por talla
+    public String registrarControlCalidad(Pedido pedido, int s, int m, int l, int xl) {
+        if (pedido == null) {
+            return "Debe seleccionar un pedido.";
+        }
+        if (!pedido.getEstado().equals("En Control de Calidad")) {
+            return "El pedido debe estar En Control de Calidad.";
+        }
+        if (s < 0 || m < 0 || l < 0 || xl < 0) {
+            return "Las cantidades no pueden ser negativas.";
+        }
+
+        // No puede haber mas defectuosas que prendas de esa talla
+        int totalS = 0;
+        int totalM = 0;
+        int totalL = 0;
+        int totalXL = 0;
+        DetallePedido[] det = pedido.getDetalles();
+        for (int i = 0; i < pedido.getCantidadDetalles(); i++) {
+            String talla = det[i].getTalla();
+            if (talla.equals("S")) {
+                totalS += det[i].getCantidad();
+            } else if (talla.equals("M")) {
+                totalM += det[i].getCantidad();
+            } else if (talla.equals("L")) {
+                totalL += det[i].getCantidad();
+            } else if (talla.equals("XL")) {
+                totalXL += det[i].getCantidad();
+            }
+        }
+        if (s > totalS || m > totalM || l > totalL || xl > totalXL) {
+            return "Hay mas defectuosas que prendas pedidas en alguna talla.";
+        }
+
+        int total = s + m + l + xl;
+
+        if (total == 0) {
+            pedido.agregarHistorial("Control de calidad: todas las prendas aprobadas");
+            pedido.cambiarEstado("Listo para Despacho");
+        } else {
+            pedido.registrarDefectuosas(s, m, l, xl);
+            pedido.agregarHistorial("Control de calidad: " + total + " defectuosas (S:" + s
+                    + " M:" + m + " L:" + l + " XL:" + xl + "), vuelven a confeccion");
+            pedido.cambiarEstado("En Confeccion");
+        }
+        return "OK";
+    }
+
+    // Cancelacion: antes del corte se devuelve el adelanto, despues se retiene
+    public String cancelarPedido(Pedido pedido) {
+        if (pedido == null) {
+            return "Debe seleccionar un pedido.";
+        }
+        if (!pedido.esModificable()) {
+            return "El pedido esta " + pedido.getEstado() + " y ya no se puede modificar.";
+        }
+        if (pedido.getEstado().equals("Listo para Despacho")) {
+            return "El pedido ya esta listo para despacho, no se puede cancelar.";
+        }
+
+        String estado = pedido.getEstado();
+
+        if (pedido.getEstadoAdelanto().equals("Pagado")) {
+            if (estado.equals("Registrado") || estado.equals("Confirmado")) {
+                pedido.setEstadoAdelanto("Devuelto");
+                pedido.agregarHistorial("Adelanto devuelto al cliente: S/ " + pedido.getAdelanto());
+            } else {
+                pedido.setEstadoAdelanto("Retenido");
+                pedido.agregarHistorial("Adelanto retenido: S/ " + pedido.getAdelanto());
+            }
+        }
+
+        pedido.cambiarEstado("Cancelado");
+        return "OK";
     }
 }
 

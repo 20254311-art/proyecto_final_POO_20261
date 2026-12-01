@@ -19,7 +19,7 @@ public class FrmClientes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmClientes.class.getName());
     
-    private GestionClientes gestion = new GestionClientes(100);
+    public static GestionClientes gestion = new GestionClientes(100);
     
     private String documentoOriginal = null;
     /**
